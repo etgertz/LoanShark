@@ -21,7 +21,7 @@ import java.util.Arrays;
 public class GameState{
     AchievementManager am;
     private SharedPreferences sharedPreferences;
-    private final int STARTING_MONEY=715;
+    private final int STARTING_MONEY=15;
 
     private int wallet;
     private int[] inventory;
@@ -314,7 +314,7 @@ public class GameState{
         wallet = STARTING_MONEY;
         inventory = new int[3];
         won = false;
-        day=14;
+        day=1;
         quota = 450;
         plantingTurn = true;
         pearlsSold=0;

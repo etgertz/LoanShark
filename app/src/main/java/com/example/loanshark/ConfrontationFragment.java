@@ -45,7 +45,7 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     //per tap
     final float INCREASE_RATE = 10;
     //per second
-    final float DECREASE_RATE = 65f;
+    final float DECREASE_RATE = 75f;
 
     MainActivity host;
     GameState state;
