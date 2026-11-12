@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:onClick="screenTapped"
+    tools:context=".ConfrontationFragment">
+
+    <SurfaceView
+        android:id="@+id/surfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <TextView
+        android:orientation="vertical"
+        android:id="@+id/instructions"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="
+        THE CONFRONTATION: INSTRUCTIONS
+        \n\nThe Loan Shark has arrived to collect. You now have 5 seconds to pay him back or you'll end up as shark bait.
+        \n\nOn the left side of the screen is a meter representing the amount of your collected money you are giving to the Loan Shark.
+        \nTAP anywhere on the screen to increase the meter, and
+        \nKeep the meter above the red line to avoid underpaying the Loan Shark
+        \nThe red bar at the top of the screen indicates time remaining before the Loan Shark collects.
+        \nOnce the time is up, wherever your meter is, that is the amount the Loan Shark will collect.
+        \n\n**BE CAREFUL NOT TO UNDERPAY**
+        "
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:textAlignment="gravity"
+        android:background="@color/design_default_color_background"
+        app:layout_constraintWidth_percent="0.95"
+        app:layout_constraintHeight_percent="0.95"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.5" />
+
+    <Button
+        android:id="@+id/closeButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="36dp"
+        android:minHeight="36dp"
+        android:padding="8dp"
+        android:text="Lets Go"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        app:backgroundTint="@color/navy"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.95"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.955" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".InstructionFragment">
+
+    <ImageView
+        android:id="@+id/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/background_full" />
+
+
+    <TextView
+        android:id="@+id/instructionsInfo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="INSTRUCTIONS
+        \n\nObjective: make money by growing and selling various crops to pay back the loan shark by the end of day 15.
+        \n\nNumber of days remaining, the quota (amount owed), and your current funds are all displayed at the top of the screen.
+        \nEach plot grows a specific crop type (information is specified above each plot).
+        \nAt most 10 crops can be held in your inventory at one time.
+        \nPlants that take longer to grow can be sold for a larger profit.
+        \n(Market prices fluctuate, but will always generate a profit)
+        "
+        android:padding="4dp"
+        android:background="@color/white"
+        android:autoSizeTextType="uniform"
+        android:layout_gravity="center_horizontal"
+        android:gravity="center|left"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.5"
+        app:layout_constraintWidth_percent="0.77"
+        app:layout_constraintHeight_percent="0.77" />
+
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="8dp"
+        android:text="Back"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.023"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.956"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/navy" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

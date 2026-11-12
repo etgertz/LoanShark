@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Set your exact shade of gray here -->
+    <solid android:color="#808080" />
+    <!-- Optional: Force corners to have absolutely zero rounding -->
+    <corners android:radius="0dp" />
+</shape>
