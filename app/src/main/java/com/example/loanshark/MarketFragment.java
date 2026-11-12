@@ -167,7 +167,7 @@ public class MarketFragment extends Fragment  implements View.OnClickListener{
                     host.setScene(Scene.CONFRONTATION);
                 }else if(state.getWallet() >= state.getQuota()){
                     state.playerWon();
-                    state.walletSubtract(state.getWallet());
+                    state.walletSubtract(450);
                     state.am.saveAchievement(Achievement.CLOSE_CALL, true);
                     host.setScene(Scene.GAMEOVER);
                 }else{
