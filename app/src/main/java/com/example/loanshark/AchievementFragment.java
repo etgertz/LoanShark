@@ -17,7 +17,7 @@ import java.util.ArrayList;
 
     Expected Inputs:
     - GameState and AchievementManager data.
-    - User interactions with the fragment.
+    - User interactions with the fragment
 
     Expected Outputs:
     - Achievement scene display
@@ -28,8 +28,7 @@ import java.util.ArrayList;
     - Play sound effects
 
     Called by:
-    - MainActivity
-    - FragmentManager
+    - MainActivity / FragmentManager
  */
 public class AchievementFragment extends Fragment implements View.OnClickListener{
     MainActivity host;
@@ -54,12 +53,11 @@ public class AchievementFragment extends Fragment implements View.OnClickListene
         Input:
         - view: Root view of the fragment's XML layout.
         - savedInstanceState: Previously saved fragment state, if available.
-        Output:
-        - Displays achievement fragment
+        Output: None (Displays achievement fragment)
         Called by: Android Fragment Lifecycle
         Calls:
-        - super.onViewCreated(), MainActivity.getGameState(), GameState.getAchievementManager(),
-        - MainActivity.getSoundManager(), AchievementManager.getAchievementStatus(), Achievement.values()
+            Fragment.onViewCreated(), MainActivity.getGameState(), GameState.getAchievementManager(),
+            MainActivity.getSoundManager(), AchievementManager.getAchievementStatus(), Achievement.values()
      */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -98,7 +96,7 @@ public class AchievementFragment extends Fragment implements View.OnClickListene
     /*
         Handles button clicks within the Achievements fragment
         Input: View associated with button clicked
-        Output: Plays confirmation sound effect and changes scene
+        Output: None (Plays confirmation sound effect and changes scene)
         Called by: Android View.OnClickListener
         Calls: SoundManager.playSound(), MainActivity.setScene()
      */

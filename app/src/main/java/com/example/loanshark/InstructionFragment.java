@@ -7,18 +7,24 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 /*
-    Class: SoundManager
+    Class: InstructionFragment
 
     Description:
-    Manages loading and playing of all game sounds
+    Manages the Instruction scene, including displaying the instructions and handling button input
+
+    Expected Inputs:
+    - User interactions with the fragment
+
+    Expected Outputs:
+    - Instruction scene display
 
     Responsibilities:
-    - Load sound effects
+    - Display instructions scene
+    - Handle button presses
     - Play sound effects
 
     Called by:
-    - All game fragment classes
-    - MainActivity
+    - MainActivity / FragmentManager
  */
 public class InstructionFragment extends Fragment  implements View.OnClickListener{
     MainActivity host;
@@ -36,11 +42,13 @@ public class InstructionFragment extends Fragment  implements View.OnClickListen
     }
 
     /*
-        Returns
+        Initializes class variables, connects button listener and updates display information
         Input:
-        Output:
-        Called by:
-        Calls:
+        - view: Root view of the fragment's XML layout.
+        - savedInstanceState: Previously saved fragment state, if available.
+        Output: None (Displays instruction fragment)
+        Called by: Android Fragment Lifecycle
+        Calls: Fragment.onViewCreated(), MainActivity.getSoundManager()
      */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -54,11 +62,11 @@ public class InstructionFragment extends Fragment  implements View.OnClickListen
     }
 
     /*
-        Returns
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Handles back button press and sets scene back to title
+        Input: View associated with button clicked
+        Output: None (Plays confirmation sound effect and changes scene)
+        Called by: Android View.OnClickListener
+        Calls: SoundManager.playSound(), MainActivity.setScene()
      */
     @Override
     public void onClick(View v){

@@ -6,10 +6,8 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Point;
 import android.graphics.Rect;
 import android.os.Bundle;
-import android.view.Display;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
@@ -25,8 +23,8 @@ import androidx.fragment.app.Fragment;
     Manages the Confrontation scene, including displaying the minigame, minigame instrucitions and handling user interactions.
 
     Expected Inputs:
-    - GameState data.
-    - User interactions with the fragment.
+    - GameState data
+    - User interactions with the fragment
 
     Expected Outputs:
     - Confrontation scene display
@@ -37,15 +35,14 @@ import androidx.fragment.app.Fragment;
     - Play sound effects
 
     Called by:
-    - MainActivity
-    - FragmentManager
+    - MainActivity / FragmentManager
  */
 public class ConfrontationFragment extends Fragment implements View.OnTouchListener, View.OnClickListener, Runnable{
     final float TIMER_DURATION = 10f;
     //per tap
-    final float INCREASE_RATE = 10;
+    final float INCREASE_RATE = 8;
     //per second
-    final float DECREASE_RATE = 75f;
+    final float DECREASE_RATE = 60f;
 
     MainActivity host;
     GameState state;
@@ -53,13 +50,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     Context context;
     SoundManager sm;
 
-    boolean fingerDown;
     volatile boolean playing;
     boolean instructionsActive;
 
     float struggleBarValue;
     float timeLeft;
-    int taps;
     long frameStart;
     float frameLength;
 
@@ -89,12 +84,16 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
-     */
+        Initializes class variables, connects button listeners, connects touch listener, initializes sprite bitmaps, and updates display information
+        Input:
+        - view: Root view of the fragment's XML layout.
+        - savedInstanceState: Previously saved fragment state, if available.
+        Output: None (Displays achievement fragment)
+        Called by: Android Fragment Lifecycle
+        Calls:
+            Fragment.onViewCreated(), MainActivity.getGameState(), MainActivity.fadeOut(),
+            MainActivity.getSoundManager(), AchievementManager.getAchievementStatus(), Achievement.values()
+    */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -105,22 +104,15 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
 
         host.fadeOut("The Loan Shark Approaches", 800, 800);
 
-        fingerDown = false;
         struggleBarValue = 0;
         playing = false;
         instructionsActive = true;
-        taps = 0;
         //ten second timer
         timeLeft = TIMER_DURATION;
         //used in struggle bar drain rate
         frameLength = 0;
 
         context = host;
-
-        Display display = host.getWindowManager().getDefaultDisplay();
-        //Load the resolution into a Point object
-        Point size = new Point();
-        display.getSize(size);
 
         background = BitmapFactory.decodeResource(context.getResources(), R.drawable.background);
         clock = BitmapFactory.decodeResource(context.getResources(), R.drawable.clock);
@@ -142,11 +134,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Handles button clicks within the Confrontation fragment
+        Input: View associated with button clicked
+        Output: None (Plays confirmation sound effect and changes scene)
+        Called by: Android View.OnClickListener
+        Calls: SoundManager.playSound(), MainActivity.setScene()
      */
     @Override
     public void onClick(View v){
@@ -164,33 +156,33 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Handles screen tap inputs to increase struggle bar value
+        Input: View associated with button clicked, MotionEvent associated with type of user input
+        Output: Boolean
+        Called by: Android View.OnTouchListener
+        Calls: SoundManager.playSound(), GameState.getWallet(), MotionEvent.getActionMasked()
      */
     @Override
     public boolean onTouch(View v, MotionEvent motionEvent) {
         if(!instructionsActive) {
 
+            //Finger tapped screen
             switch (motionEvent.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
                     sm.playSound("tap");
-                    // Finger touched down
-                    if (!fingerDown) {
-                        taps++;
+                    struggleBarValue += INCREASE_RATE;
+                    if(struggleBarValue > state.getWallet()){
+                        struggleBarValue = state.getWallet();
+                    }
+                    break;
+
+                //additional fingers tapped at same time
+                case MotionEvent.ACTION_POINTER_DOWN:
+                    sm.playSound("tap");
                         struggleBarValue += INCREASE_RATE;
                         if(struggleBarValue > state.getWallet()){
                             struggleBarValue = state.getWallet();
                         }
-                    }
-                    fingerDown = true;
-                    break;
-
-                case MotionEvent.ACTION_UP:
-                    // Finger lifted up
-                    fingerDown = false;
                     break;
             }
         }
@@ -198,11 +190,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Applies the drain rate to the struggle bar
+        Input: None
+        Output: None
+        Called by: run()
+        Calls: None
      */
     public void update(){
         //pull struggleBar down
@@ -213,11 +205,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+
+        Input: None
+        Output: None (draws scene to surfaceView)
+        Called by: onViewCreated(), run()
+        Calls: Paint.setColor(), SurfaceHolder.lockCanvas(), Canvas.drawBitmap(),
      */
     public void draw(){
         if(ourHolder.getSurface().isValid()){
@@ -269,11 +261,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Limits framerate to 60fps, calculates the timer value and frameLength for use in draining struggle bar
+        Input: None
+        Output: None
+        Called by: Run()
+        Calls: Thread.sleep(), System.currentTimeMillis()
      */
     private void control(){
         //lock framerate at ~60fps
@@ -291,11 +283,14 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Handles game loop and end of game calculations (score, win/loss, close call achievement)
+        Input: None
+        Output: None
+        Called by: Android Thread.start()
+        Calls:
+            update(), draw(), control(), GameState.getQuota(), GameState.walletSubtract(),
+            GameState.AchievementManager.saveAchievement(), GameState.playerWon(),
+            GameState.stopTimer(), MainActivity.setScene()
      */
     @Override
     public void run(){
@@ -323,11 +318,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Cleans up the thread if the game is interrupted or the player quite
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Cleans up the thread if the game is interrupted or the player quits
+        Input: None
+        Output: None
+        Called by: onPause()
+        Calls: Thread.join()
      */
     public void pause(){
         playing = false;
@@ -339,11 +334,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Starts a new game thread
+        Input: None
+        Output: None
+        Called by: onResume()
+        Calls: Thread.start()
      */
     public void resume(){
         playing = true;
@@ -352,11 +347,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Resumes thread if Activity is resumed
+        Input: None
+        Output: None
+        Called by: Android Activity lifecycle
+        Calls: super.onResume(), resume()
      */
     @Override
     public void onResume(){
@@ -365,11 +360,11 @@ public class ConfrontationFragment extends Fragment implements View.OnTouchListe
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Pauses thread if Activity is paused
+        Input: None
+        Output: None
+        Called by: Android Activity lifecycle
+        Calls: super.onPause(), pause()
      */
     @Override
     public void onPause(){

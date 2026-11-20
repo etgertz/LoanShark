@@ -10,18 +10,24 @@ import androidx.fragment.app.Fragment;
 import java.util.Random;
 
 /*
-    Class: SoundManager
+    Class: MarketFragment
 
     Description:
-    Manages loading and playing of all game sounds
+    Manages the Market scene, including displaying...
+
+    Expected Inputs:
+    - GameState data
+    - User interactions with the fragment
+
+    Expected Outputs:
+    - Market scene display
 
     Responsibilities:
     - Load sound effects
     - Play sound effects
 
     Called by:
-    - All game fragment classes
-    - MainActivity
+    - MainActivity / FragmentManager
  */
 public class MarketFragment extends Fragment  implements View.OnClickListener{
     MainActivity host;
@@ -42,11 +48,13 @@ public class MarketFragment extends Fragment  implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Initializes class variables, generates market prices, connects button listeners and updates display information
+        Input:
+        - view: Root view of the fragment's XML layout.
+        - savedInstanceState: Previously saved fragment state, if available.
+        Output: Displays market fragment
+        Called by: Android Fragment Lifecycle
+        Calls: Fragment.onViewCreated(), MainActivity.getGameState(), MainActivity.getSoundManager(), Random.nextInt(), update()
      */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -98,11 +106,11 @@ public class MarketFragment extends Fragment  implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Sells items from inventory specified for current prices
+        Input: None
+        Output: None
+        Called by: onClick()
+        Calls: GameState.inventorySubtract(), GameState.walletAdd()
      */
     public void sell(){
         int total=0;
@@ -114,11 +122,11 @@ public class MarketFragment extends Fragment  implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Increases number of item being sold by 1 if additional items are in inventory and updates display
+        Input: id - int representing item element number in array
+        Output: None
+        Called by: View.OnClickListener()
+        Calls: SoundManager.playSound(), GameState.getInventoryAmount(), update()
      */
     public void incrementSaleOfItem(int id){
         sm.playSound("increase");
@@ -130,11 +138,11 @@ public class MarketFragment extends Fragment  implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Decreases number of item being sold by 1 if 1 or more selling currently and updates display
+        Input: id - int representing item element number in array
+        Output: None
+        Called by: View.OnClickListener()
+        Calls: SoundManager.playSound(), update()
      */
     public void decrementSaleOfItem(int id){
         sm.playSound("decrease");
@@ -146,11 +154,14 @@ public class MarketFragment extends Fragment  implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Handles button presses and routes to proper handling methods. Performs win condition checks at end of game and begins confrontation if necessary
+        Input: View associated with button clicked
+        Output: None (Plays confirmation sound effect and changes scene)
+        Called by: Android View.OnClickListener
+        Calls:
+            SoundManager.playSound(), GameState.getDay(), GameState.checkPaddedPockets(), GameState.getWallet(), GameState.getQuota(),
+            GameState.playerWon(), GameState.walletSubtract(), GameState.AchievementManager.saveAchievement(), MainActivity.setScene(),
+            GameState.stopTimer()
      */
     @Override
     public void onClick(View v) {
@@ -181,21 +192,12 @@ public class MarketFragment extends Fragment  implements View.OnClickListener{
     }
 
     /*
-        Function Name:
-
-        Description:
-        Updates the visual information of the fragment
-
-        Expected Inputs:
-        -
-
-        Expected Outputs:
-        -
-
-        Called By:
-
-        Calls:
-    */
+        Updates the fragment display
+        Input: None
+        Output: None (updates display)
+        Called by:
+        Calls: onViewCreated(), incrementSaleOfItem(), decrementSaleOfItem()
+     */
     public void update(){
         //update the numbers for players inventory and selling amounts
         ((TextView)getView().findViewById(R.id.inventorySlot1).findViewById(R.id.cell_text)).setText("x "+(state.getInventoryAmount(0)-selling[0]));

@@ -39,34 +39,30 @@ public class SoundManager {
     int decrease = -1;
 
     /*
-        Constructor.
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Constructor. Initializes the AudioAttributes and SoundPool objects
+        Input: None
+        Output: Initialized SoundManager object
+        Called by: MainActivity.onCreate()
+        Calls:
+            AudioAttributes.Builder().setUsage().setContentType().build(),
+            SoundPool.Builder().setMaxStreams().setAudioAttributes().build()
      */
     public SoundManager(){
 
         // Configure how the audio behaves on modern devices
-        AudioAttributes audioAttributes = new AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_GAME)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build();
+        AudioAttributes audioAttributes = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
 
          // Build the modern SoundPool object
-        soundPool = new SoundPool.Builder()
-            .setMaxStreams(10)
-            .setAudioAttributes(audioAttributes)
-            .build();
+        soundPool = new SoundPool.Builder().setMaxStreams(10).setAudioAttributes(audioAttributes).build();
     }
 
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Loads all sounds effects from the Assets folder
+        Input: context: Android Context (MainActivity)
+        Output: None
+        Called by: MainActivity.onCreate()
+        Calls: Context.getAssets(), AssetManager.openFd(), SoundPool.load()
      */
     public void loadSound(Context context){
         try{
@@ -121,11 +117,14 @@ public class SoundManager {
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Plays sound effect based on inputted string
+        Input: sound - string referencing sound effect to be played
+        Output: None (sound effect plays)
+        Called by:
+            InstructionFragment.onClick(), GardenFragment.onPlotClicked(), ConfrontationFragment.onTouch(), MarketFragment.incrementSaleOfItem(),
+            MarketFragment.decrementSaleOfItem(), GardenFragment.onClick(), MarketFragment.onClick(), TitleFragment.onClick(), GameOverFragment.win(),
+            GameOverFragment.onClick(), GameOverFragment.lose(), AchievementFragment.onClick(), ConfrontationFragment.onClick(),
+        Calls: SoundPool.play()
      */
     public void playSound(String sound){
         switch(sound){

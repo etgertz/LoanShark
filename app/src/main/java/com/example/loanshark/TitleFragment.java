@@ -7,18 +7,24 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 /*
-    Class: SoundManager
+    Class: TitleFragment
 
     Description:
-    Manages loading and playing of all game sounds
+    Manages the Title scene, including displaying the title screen and handling user interactions
+
+    Expected Inputs:
+    - User interactions with the fragment
+
+    Expected Outputs:
+    - Title scene display
 
     Responsibilities:
-    - Load sound effects
+    - Display title scene
+    - Handle button presses
     - Play sound effects
 
     Called by:
-    - All game fragment classes
-    - MainActivity
+    - MainActivity / FragmentManager
  */
 public class TitleFragment extends Fragment implements View.OnClickListener{
     MainActivity host;
@@ -37,11 +43,13 @@ public class TitleFragment extends Fragment implements View.OnClickListener{
     }
 
     /*
-        Returns
+        Initializes class variables, connects button listeners and updates display information
         Input:
-        Output:
-        Called by:
-        Calls:
+        - view: Root view of the fragment's XML layout.
+        - savedInstanceState: Previously saved fragment state, if available.
+        Output: None (Displays title fragment)
+        Called by: Android Fragment Lifecycle
+        Calls: Fragment.onViewCreated(), MainActivity.getGameState, MainActivity.getSoundManager()
      */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -58,11 +66,11 @@ public class TitleFragment extends Fragment implements View.OnClickListener{
     }
 
     /*
-        Returns
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Handles button clicks within the Title fragment
+        Input: View associated with button clicked
+        Output: None (Plays confirmation sound effect and changes scene)
+        Called by: Android View.OnClickListener
+        Calls: SoundManager.playSound(), MainActivity.setScene(), GameState.startTimer(), MainActivity.quit()
      */
     @Override
     public void onClick(View v){
@@ -75,6 +83,7 @@ public class TitleFragment extends Fragment implements View.OnClickListener{
         }else if(id==R.id.instructionButton){
             host.setScene(Scene.INSTRUCTIONS);
         }else if(id==R.id.playButton){
+            state.startTimer();
             host.setScene(Scene.GARDEN);
         }else if(id==R.id.quitButton){
             host.quit();

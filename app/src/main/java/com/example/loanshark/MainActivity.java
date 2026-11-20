@@ -7,18 +7,18 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 /*
-    Class: SoundManager
+    Class: MainActivty
 
     Description:
-    Manages loading and playing of all game sounds
+    Manages the main AppCompatActivity and switches between fragments. ALso handles scene transitions
 
     Responsibilities:
-    - Load sound effects
-    - Play sound effects
+    - Load fragments
+    - Play transitions
+    - Provide GameState and SoundManager objects to calling classes
 
     Called by:
     - All game fragment classes
-    - MainActivity
  */
 public class MainActivity extends AppCompatActivity{
     GameState state;
@@ -28,11 +28,11 @@ public class MainActivity extends AppCompatActivity{
     private boolean transitioning = false;
 
     /*
-        Returns
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Initializes class variables and sets scene to Title if no fragment currently active
+        Input: savedInstanceState - Previously saved fragment state, if available.
+        Output: None
+        Called by: Android Lifecycle
+        Calls: AppCompatActivity.onCreate(), setScene()
      */
     @Override
     protected void onCreate(Bundle savedInstanceState){
@@ -53,11 +53,11 @@ public class MainActivity extends AppCompatActivity{
     }
 
     /*
-        Returns
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Resumes thread if Activity is resumed
+        Input: None
+        Output: None
+        Called by: Android Activity lifecycle
+        Calls: super.onResume(), GameState.startTimer()
      */
     @Override
     public void onResume(){
@@ -66,11 +66,11 @@ public class MainActivity extends AppCompatActivity{
     }
 
     /*
-        Returns
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Pauses thread if Activity is paused
+        Input: None
+        Output: None
+        Called by: Android Activity lifecycle
+        Calls: super.onPause(), GameState.pauseTimer()
      */
     @Override
     public void onPause(){
@@ -79,23 +79,24 @@ public class MainActivity extends AppCompatActivity{
     }
 
     /*
-        Returns
-        Input:
-        Output:
+        Changes out fragment for fragment represented by scene specified
+        Input: s - Scene enum representing fragment to be displayed
+        Output: None
         Called by:
         Calls:
+            GameOverFragment.onClick(), AchievementFragment.onClick(), InstructionFragment.onClick(), MarketFragment.onClick(),
+            TitleFragment.onClick(), ConfrontationFragment.run(), onCreate(), transition(), GardenFragment.onClick()
      */
-     //takes in enum value representing scene fragment to be displayed
     public void setScene(Scene s){
         getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, getScene(s)).commit();
     }
 
     /*
-        Returns
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Returns appropriate scene fragment based on Scene enum passed
+        Input: s - scene enum representing fragment type
+        Output: Fragment of scene type specified
+        Called by: setScene()
+        Calls: Fragment constructors
      */
     private Fragment getScene(Scene s){
         Fragment f;
@@ -128,54 +129,65 @@ public class MainActivity extends AppCompatActivity{
     }
 
     /*
-        Returns
-        Input:
-        Output:
+        Returns the GameState object
+        Input: None
+        Output: the GameState object
         Called by:
-        Calls:
+            TitleFragment.onViewCreated(), AchievementFragment.onViewCreated(), GameOverFragment.onViewCreated(), MarketFragment.onViewCreated(),
+            ConfrontationFragment.onViewCreated(), GardenFragment.onViewCreated()
+        Calls: None
      */
     public GameState getGameState(){
         return state;
     }
 
     /*
-        Returns
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Closes app and removes it from recently running
+        Input: None
+        Output: None
+        Called by: TitleFragment.onClick()
+        Calls: finishAndRemoveTask()
      */
     public void quit(){
-        //close app and remove from recently running
         finishAndRemoveTask();
     }
 
     /*
-        Returns
-        Input:
-        Output:
+        Returns the sound manager object
+        Input: None
+        Output: SoundManager object
         Called by:
-        Calls:
+            TitleFragment.onViewCreated(), AchievementFragment.onViewCreated(), GameOverFragment.onViewCreated(), MarketFragment.onViewCreated(),
+            ConfrontationFragment.onViewCreated(), GardenFragment.onViewCreated(), InstructionFragment.onViewCreated()
+        Calls: none
      */
     public SoundManager getSoundManager(){return sm;}
 
     /*
-        Returns
-        Input:
-        Output:
-        Called by:
-        Calls:
+        Returns boolean indicating whether transition animation is actively occurring
+        Input: None
+        Output: (boolean) whether transition animation is occurring
+        Called by: GardenFragment.onClick()
+        Calls: None
      */
     public boolean isTransitioning(){
         return transitioning;
     };
 
     /*
-        Returns
+        Plays transition animation displaying string(s) passed
         Input:
-        Output:
-        Called by:
+            - message1: string to be displayed on fade in part of animation
+            - message2: string to be displayed on fade out part of animation
+            - fadeMs: duration in ms to play the fade animations
+            - holdMs: duration in ms to display *both* of the messages on solid background
+            - nextScene: scene to change to halfway through animation
+        Output: None (plays animation)
+        Called by: GardenFragment.onClick()
         Calls:
+            TextView.setText(), View.animate().cancel(), View.setAlpha(), View.setVisibility(),
+            View.animate().alpha().setStartDelay().setDuration().withEndAction().start(),
+            View.postDelayed(), setScene(), fadeOut()
      */
     public void transition(String message1, String message2, long fadeMs, long holdMs, Scene nextScene) {
         if (transitioning) return;
@@ -196,11 +208,16 @@ public class MainActivity extends AppCompatActivity{
     }
 
     /*
-        Returns
+        Plays animation from full opacity to transparent of message on black background
         Input:
-        Output:
-        Called by:
+            - message: string to be displayed on animation
+            - fadeMs: duration in ms to play the fade animation
+            - delayMs: duration in ms to display the message on solid background before fade
+        Output: None (plays animation)
+        Called by: transition(), GardenFragment().onViewCreated()
         Calls:
+            TextView.setText(), View.animate().cancel(), View.setAlpha(), View.setVisibility(),
+            View.animate().alpha().setStartDelay().setDuration().withEndAction().start(),
      */
     public void fadeOut(String message, long fadeMs, long delayMs) {
         if (transitioning) return;

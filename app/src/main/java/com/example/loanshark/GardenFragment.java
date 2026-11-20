@@ -19,16 +19,18 @@ import java.util.ArrayList;
     handling user interactions for both harvesting and planting scenes
 
     Expected Inputs:
-    - GameState data.
-    - User interactions with the fragment.
+    - GameState data
+    - User interactions with the fragment
 
     Expected Outputs:
     - Confrontation scene display
 
     Responsibilities:
-    - Display confrontation minigame
-    - Handle button and screen presses
+    - Display garden scene (harvesting and planting)
+    - Handle button presses
     - Play sound effects
+    - Call day end mathods
+    - Switch between harvesting and planting scenes
 
     Called by:
     - MainActivity / FragmentManager
@@ -54,12 +56,16 @@ public class GardenFragment extends Fragment implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
-     */
+        Initializes class variables, connects button listeners and updates display information based on if it is planting turn. Also plays day 1 transition overlay.
+        Input:
+        - view: Root view of the fragment's XML layout.
+        - savedInstanceState: Previously saved fragment state, if available.
+        Output: None (Displays garden fragment)
+        Called by: Android Fragment Lifecycle
+        Calls:
+            Fragment.onViewCreated(), MainActivity.getGameState(), GameState.getPlots(), MainActivity.getSoundManager(), GameState.isPlantingTurn(),
+            GameState.getDay(), MainActivity.fadeOut(), GardenPlot.getCropType(), update()
+    */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -110,21 +116,14 @@ public class GardenFragment extends Fragment implements View.OnClickListener{
     }
 
     /*
-        Function Name:
-
-        Description:
-        Updates and draws the scene
-
-        Expected Inputs:
-        -
-
-        Expected Outputs:
-        -
-
-        Called By:
-
+        Updates UI elements, plot button and information visibility, and plot sprites
+        Input: view: fragment's XML layout
+        Output: None (Updates UI)
+        Called by: onResume(), onPlotClicked(), onViewCreated(),
         Calls:
-    */
+            GameState.getWallet(), GameState.isPlantingTurn(), GardenPlot.isEmpty(), GardenPlot.isRipe(),
+            GameState.getInventorySize(), GameState.getInventorySpace()
+     */
     private void update(View view){
         //update wallet value in corner
         ((TextView) view.findViewById(R.id.wallet)).setText(""+state.getWallet());
@@ -161,17 +160,16 @@ public class GardenFragment extends Fragment implements View.OnClickListener{
         for(int i=0; i<cellIDs.length; i++){
             int resID = getResources().getIdentifier(plots[i].getAssetImage(), "drawable", requireContext().getPackageName());
             ((ImageView)view.findViewById(cellIDs[i]).findViewById(R.id.cell_plant_image)).setImageResource(resID);
-            Log.e("Garden", "plot " + i + " image=" + plots[i].getAssetImage() + " resID=" + resID);
         }
 
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Resumes thread if Activity is resumed
+        Input: None
+        Output: None
+        Called by: Android Activity lifecycle
+        Calls: super.onResume(), update()
      */
     @Override
     public void onResume(){
@@ -180,11 +178,13 @@ public class GardenFragment extends Fragment implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Handles button presses and routes to proper handling methods. Updates plantingTurn value and updates to next day if necessary
+        Input: View associated with button clicked
+        Output: None (Plays confirmation sound effect and changes scene)
+        Called by: Android View.OnClickListener
+        Calls:
+            MainActivity.isTransitioning(), SoundManager.playSound(), GameState.isPlantingTurn(), GameState.setPlantingTurn(),
+            GameState.nextDay(), MainActivity.setScene()
      */
     @Override
     public void onClick(View v) {
@@ -209,11 +209,14 @@ public class GardenFragment extends Fragment implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Handles plot button presses and routes to proper handling methods. Updates wallet and inventory values as needed
+        Input: View associated with button clicked
+        Output: None (Plays confirmation sound effect and changes scene)
+        Called by: Android View.OnClickListener
+        Calls:
+            GameState.isPlantingTurn(), GardenPlot.getCropType(), GameState.getWallet(), SoundManager.playSound(),
+            GameState.walletSubtract(), GardenPlot.plant(), GameState.getInventorySpace(), GardenPlot.harvest(),
+            GameState.inventoryAdd(), update()
      */
     public void onPlotClicked(int plot){
         if(state.isPlantingTurn()){//planting crop
@@ -253,11 +256,11 @@ public class GardenFragment extends Fragment implements View.OnClickListener{
     }
 
     /*
-        Returns 
-        Input: 
-        Output: 
-        Called by: 
-        Calls: 
+        Saves garden plots to game state when fragment is destroyed
+        Input: None
+        Output: None
+        Called by: Android Activity lifecycle
+        Calls: GameState.setPlots(), super.onDestroyView()
      */
     @Override
     public void onDestroyView(){

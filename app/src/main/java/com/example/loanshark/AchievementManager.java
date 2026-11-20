@@ -37,7 +37,7 @@ public class AchievementManager {
         Input:
         - type: Achievement enum representing the assignment
         - complete: completion status of achievement to save
-        Output: none
+        Output: None
         Called by:
             MarketFragment.onClick(), GameState.getInventorySpace(), GameState.sellPearls(),
             GameState.checkPaddedPockets(), GameState.stopTimer(),
