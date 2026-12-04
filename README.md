@@ -38,21 +38,21 @@ Android application development, and designing and implementing gameplay systems
 
 ## Screenshots
 <p>
-  <img width="450" alt="Loan Shark Title Page" src="https://github.com/user-attachments/assets/0714d67a-ae61-4530-8d99-f1d9047d6e3f" />
+  <img width="48%" alt="Loan Shark Title Page" src="https://github.com/user-attachments/assets/0714d67a-ae61-4530-8d99-f1d9047d6e3f" />
   &nbsp
-  <img width="450" alt="Loan Shark Garden Plots" src="https://github.com/user-attachments/assets/e55a226f-a964-42c2-bb52-d5d598a85571" />
+  <img width="48%" alt="Loan Shark Garden Plots" src="https://github.com/user-attachments/assets/e55a226f-a964-42c2-bb52-d5d598a85571" />
   <br><br>
-  <img width="450" alt="Loan Shark Market Stall" src="https://github.com/user-attachments/assets/940ca7c7-9531-4c40-b454-8a22abacb9fb" />
+  <img width="48%" alt="Loan Shark Market Stall" src="https://github.com/user-attachments/assets/940ca7c7-9531-4c40-b454-8a22abacb9fb" />
   &nbsp
-  <img width="450" alt="Loan Shark Full Grown Crops" src="https://github.com/user-attachments/assets/079b93a3-a271-4c01-b40a-9364930d097a" />
+  <img width="48%" alt="Loan Shark Full Grown Crops" src="https://github.com/user-attachments/assets/079b93a3-a271-4c01-b40a-9364930d097a" />
   <br><br>
-  <img width="450" alt="Loan Shark Achievements" src="https://github.com/user-attachments/assets/9f020fc9-c337-495b-81ea-d699f32c7117" />
+  <img width="48%" alt="Loan Shark Achievements" src="https://github.com/user-attachments/assets/9f020fc9-c337-495b-81ea-d699f32c7117" />
   &nbsp
-  <img width="450" alt="Loan Shark Confrontation Minigame" src="https://github.com/user-attachments/assets/025e5ffd-5a4e-4d3c-a70c-1ea5730111ca" />
+  <img width="48%" alt="Loan Shark Confrontation Minigame" src="https://github.com/user-attachments/assets/025e5ffd-5a4e-4d3c-a70c-1ea5730111ca" />
   <br><br>
-  <img width="450" alt="Loan Shark Win Screen" src="https://github.com/user-attachments/assets/6dcbb9b6-275d-4278-a2f4-85b3a6de1553" />
+  <img width="48%" alt="Loan Shark Win Screen" src="https://github.com/user-attachments/assets/6dcbb9b6-275d-4278-a2f4-85b3a6de1553" />
   &nbsp
-  <img width="450" alt="Loan Shark Lose Screen" src="https://github.com/user-attachments/assets/0541ac59-fdb9-4e3d-b0e2-ea2e714cd078" />
+  <img width="48%" alt="Loan Shark Lose Screen" src="https://github.com/user-attachments/assets/0541ac59-fdb9-4e3d-b0e2-ea2e714cd078" />
 </p>
 
 <br>
